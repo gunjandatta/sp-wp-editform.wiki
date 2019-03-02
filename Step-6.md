@@ -31,7 +31,7 @@ export { IBSDemoCfg }
 
 ## Custom WebPart Configuration
 
-The example below will render a field dropdown form component, based on the list selected.
+The example below will render a field dropdown form component, based on the list selected. We will implement the **onRenderForm** to define the custom form components we want to add. Since we need to load the list fields, we will return a **Promise**. This will stop a dropdown element from being rendered, until we resolve the promise. The **OnSave** event also be implemented, in order to save the selected fields.
 
 ```ts
 /**
