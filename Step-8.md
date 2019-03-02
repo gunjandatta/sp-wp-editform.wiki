@@ -12,7 +12,7 @@ import { Configuration } from "./cfg";
 import { WebPart } from "./wp";
 ```
 
-## Import the Styling
+### Import the Styling (Optional)
 
 If you are using custom styles, you will need to import the styles.
 
