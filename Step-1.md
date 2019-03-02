@@ -70,7 +70,7 @@ npm i --save-dev style-loader css-loader
 npm i --save-dev sass-loader node-sass
 ```
 
-##### Dev Dependencies
+##### Dev Dependencies (All Libraries)
 ```
 npm I --save-dev @babel/core @babel/preset-env webpack webpack-cli ts-loader babel-loader style-loader css-loader sass-loader node-sass
 ```
