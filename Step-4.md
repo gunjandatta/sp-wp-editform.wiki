@@ -53,7 +53,7 @@ export const Configuration = {
             <properties>
                 <property name="Title" type="string">Bootstrap List</property>
                 <property name="Description" type="string">Displays a list in a bootstrap table.</property>
-                <property name="ChromeType" type="chrometype">None</property>
+                <property name="ChromeType" type="chrometype">TitleOnly</property>
                 <property name="Content" type="string">
                     &lt;div id="wp-bsDemo"&gt;&lt;/div&gt;
                     &lt;div id="wp-bsDemoCfg" style="display: none;"&gt;&lt;/div&gt;
