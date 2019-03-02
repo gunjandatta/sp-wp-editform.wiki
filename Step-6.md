@@ -18,8 +18,6 @@ export interface IBSDemoCfg extends WebParts.IWPListCfg {
 
 # [spCfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
 
-The webpart configuration file will return an instance of the list webpart edit form component. We will define the custom events to include custom bootstrap form components.
-
 ## Import the Project Components
 
 ```ts
