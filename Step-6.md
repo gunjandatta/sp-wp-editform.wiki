@@ -1,8 +1,24 @@
 ### [[Previous Step|Step 5]]
 
-# [index.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
+# [spCfg.d.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.d.ts)
 
-The main source file will create the global variable for this project.
+The definition file is used for intellisense. The webpart configuration will inherit from the list webpart, so we can add our custom configuration.
+
+```
+import { WebParts } from "gd-sprest-bs";
+
+/**
+ * Bootstrap WebPart Demo Configuration
+ */
+export interface IBSDemoCfg extends WebParts.IWPListCfg {
+    FieldDisplayNames: Array<string>;
+    FieldInternalNames: Array<string>;
+}
+```
+
+# [spCfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
+
+The webpart configuration file will return an instance of the list webpart edit form component. We will define the custom events to include custom bootstrap form components.
 
 ## Import the Project Components
 
