@@ -12,7 +12,9 @@ import { Helper } from "gd-sprest";
 
 ## Create the Configuration
 
-We will split the configuration into 2 separate install types: **Custom Actions** and **WebParts**. _Note - The configurations can be combined to create a single install/uninstall script._
+We will split the configuration into 2 separate install types: **Custom Actions** and **WebParts**.
+
+_Note - The configurations can be combined to create a single install/uninstall script._
 
 ```js
 /**
