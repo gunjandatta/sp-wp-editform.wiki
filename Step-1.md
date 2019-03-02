@@ -12,7 +12,7 @@ npm init --y
 
 #### Example
 
-[[https://github.com/gunjandatta/sp-ribbonMenu/blob/master/images/createProject.png|alt=create project]]
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/createProject.png|alt=create project]]
 
 ### Download Libraries
 
@@ -32,7 +32,7 @@ npm i --save gd-sprest-bs
 _The 'i' is for "install"_
 _The '--save' will update the package.json file's "dependencies" property._
 
-[[https://github.com/gunjandatta/sp-ribbonMenu/blob/master/images/installDependencies.png|alt=install dependencies]]
+[[https://github.com/gunjandatta/sp-wp-ediform/blob/master/images/installDependencies.png|alt=install dependencies]]
 
 #### Required for Packaging Solution
 
@@ -47,7 +47,7 @@ npm i --save-dev @babel/core @babel/preset-env
 ```
 _The '--save-dev' will update the package.json file's "devDependencies" property._
 
-[[https://github.com/gunjandatta/sp-ribbonMenu/blob/master/images/installBabel.png|alt=install babel]]
+[[https://github.com/gunjandatta/sp-wp-ediform/blob/master/images/installBabel.png|alt=install babel]]
 
 ##### Webpack
 
@@ -57,7 +57,7 @@ Webpack is used to bundle the assets into a single file. We will use plugins to 
 npm i --save-dev webpack webpack-cli ts-loader babel-loader
 ```
 
-[[https://github.com/gunjandatta/sp-ribbonMenu/blob/master/images/installWebpack.png|alt=install webpack]]
+[[https://github.com/gunjandatta/sp-wp-ediform/blob/master/images/installWebpack.png|alt=install webpack]]
 
 ##### Custom Styling CSS/SASS (Optional)
 
@@ -74,6 +74,6 @@ npm i --save-dev style-loader css-loader
 npm i --save-dev sass-loader node-sass
 ```
 
-[[https://github.com/gunjandatta/sp-ribbonMenu/blob/master/images/installSASS.png|alt=install sass]]
+[[https://github.com/gunjandatta/sp-wp-ediform/blob/master/images/installSASS.png|alt=install sass]]
 
 ### [[Next Step|Step 2]]
