@@ -12,16 +12,4 @@ Now that we have created and configured the project, it's time for the fun stuff
 - [[src/wpCfg|Step 7]] - The webpart edit form.
 - [[src/index.ts|Step 8]] - The main source file for the project.
 
-### Menu Component
-
-Generates the ribbon button link, and displays a menu when clicking on it.
-
-### Configuration File
-
-Adds/Removes a custom action from the SharePoint web.
-
-### Main Source
-
-Creates a global variable.
-
 ### [[Next Step|Step 4]]
