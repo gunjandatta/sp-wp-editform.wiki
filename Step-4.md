@@ -1,6 +1,6 @@
 ### [[Previous Step|Step 3]]
 
-# [cfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-ribbonMenu/master/src/cfg.ts)
+# [cfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/cfg.ts)
 
 The [gd-sprest](https://gunjandatta.github.io/topics/automation) library has Helper components to make SharePoint development easier.
 
@@ -19,19 +19,6 @@ Utilize the intellisense to help build the configuration. The configuration has 
  * Configuration
  */
 export const Configuration = Helper.SPConfig({
-    // Custom Action Configuration
-    CustomActionCfg: {
-        // Target the Web
-        Web: [
-            {
-                Location: "ScriptLink",
-                Name: "Menu",
-                Title: "Menu",
-                Description: "Displays a 'Menu' in the top ribbon row.",
-                ScriptSrc: "~site/siteassets/demoRibbonMenu.js"
-            }
-        ]
-    }
 });
 ```
 
