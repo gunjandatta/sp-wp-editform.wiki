@@ -65,7 +65,8 @@ export const Configuration = {
 </webParts>`
             }
         ]
-    });
+    })
+};
 ```
 
 #### Site Custom Action
