@@ -32,7 +32,7 @@ npm i --save gd-sprest-bs
 _The 'i' is for "install"_
 _The '--save' will update the package.json file's "dependencies" property._
 
-[[https://github.com/gunjandatta/sp-wp-ediform/blob/master/images/install-dep.png|alt=install dependencies]]
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/install-dep.png|alt=install dependencies]]
 
 #### Required for Packaging Solution
 
@@ -75,6 +75,6 @@ npm i --save-dev sass-loader node-sass
 npm I --save-dev @babel/core @babel/preset-env webpack webpack-cli ts-loader babel-loader style-loader css-loader sass-loader node-sass
 ```
 
-[[https://github.com/gunjandatta/sp-wp-ediform/blob/master/images/install-dev-dep.png|alt=install dev dependencies]]
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/install-dev-dep.png|alt=install dev dependencies]]
 
 ### [[Next Step|Step 2]]
