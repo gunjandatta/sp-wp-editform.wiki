@@ -1,138 +1,89 @@
 ### [[Previous Step|Step 6]]
 
-# [index.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
+# [wp.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wp.ts)
 
-The main source file will create the global variable for this project.
+The webpart configuration will hold the code related to the display page. We will use the **List WebPart** from the **gd-sprest-bs** library, and implement the renderItems event to display the list items in a bootstrap table.
 
-## Import the Project Components
+## Import the WebPart References
 
 ```ts
-import { Types } from "gd-sprest";
+import { SPTypes } from "gd-sprest";
 import { Components, WebParts } from "gd-sprest-bs";
-import { IBSDemoCfg } from "./wpCfg.d"
-export { IBSDemoCfg }
+import { editForm } from "./wpCfg";
 ```
+_The editForm component will be created in the next step._
 
-## Custom WebPart Configuration
+## WebPart
 
-The example below will render a field dropdown form component, based on the list selected.
+The webpart component will create an instance of the webpart, which will target the elements defined in its configuration. The element and configuration ids comes from the **WebPart Configuration**, which was defined in [[Step 4|Step-4]]. The **onRenderItems** event will render a bootstrap table with an edit button. The edit button will display an edit form for the list.
 
 ```ts
-/**
- * WebPart Edit Form
- */
-export const editForm: WebParts.IWPListEditForm = (() => {
-    let _ddl: Components.IDropdown = null;
+// WebPart
+export const WebPart = () => {
+    // Return a list webpart
+    return WebParts.WPList({
+        cfgElementId: "wp-bsDemoCfg",
+        elementId: "wp-bsDemo",
+        editForm,
+        onRenderItems: (wpInfo, items) => {
+            // Clear the element
+            while (wpInfo.el.firstChild) { wpInfo.el.removeChild(wpInfo.el.firstChild); }
 
-    // Method to initialize the list fields dropdown
-    let initFields = (control: Components.IFormControlPropsDropdown, list: Types.SP.List) => {
-        // Return a promise, to delay the rendering until the fields have been loaded
-        return new Promise((resolve, reject) => {
-            // Ensure a list exists
-            if (list) {
-                // Load the list fields
-                list.Fields().execute(fields => {
-                    // Parse the fields
-                    for (let i = 0; i < fields.results.length; i++) {
-                        let field = fields.results[i];
+            // Render a table
+            Components.Table({
+                el: wpInfo.el,
+                rows: items,
+                columns: [
+                    // The Item ID column will hold the action button
+                    {
+                        name: "ID",
+                        title: "Item ID",
+                        isHidden: true,
+                        onRenderCell: (el, col, item) => {
+                            // Render an edit button
+                            Components.Button({
+                                el,
+                                data: item,
+                                type: Components.ButtonTypes.Info,
+                                text: "Edit",
+                                onClick: () => {
+                                    // Get the dialog element
+                                    let elDialog = document.querySelector("#dlg-bs-demo");
+                                    if (elDialog == null) {
+                                        // Create the element
+                                        elDialog = document.createElement("dlg-bs-demo");
 
-                        // Add the dropdown items
-                        control.items.push({
-                            data: field,
-                            text: field.Title,
-                            value: field.InternalName
-                        });
+                                        // Add it to the body
+                                        document.body.appendChild(elDialog);
+                                    }
+
+                                    // Display an edit form dialog
+                                    Components.ListFormDialog({
+                                        el: elDialog,
+                                        listName: wpInfo.cfg.ListName,
+                                        itemId: item.ID,
+                                        controlMode: SPTypes.ControlMode.Edit,
+                                        visible: true,
+                                        modalProps: {
+                                            onClose: () => {
+                                                // Remove the dialog element
+                                                document.body.removeChild(elDialog);
+                                            }
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                    },
+                    {
+                        name: "Title",
+                        title: "Title"
                     }
-
-                    // Resolve the promise
-                    resolve(control);
-                }, reject);
-            } else {
-                // Resolve the promise
-                resolve(control);
-            }
-        });
-    }
-
-    // Method to load the list fields
-    let loadFields = (list: Types.SP.List) => {
-        // Clear the dropdown
-        _ddl.setItems([]);
-
-        // Ensure a list exists
-        if (list) {
-            // Load the fields
-            list.Fields().execute(fields => {
-                let items: Array<Components.IDropdownItem> = [];
-
-                // Parse the fields
-                for (let i = 0; i < fields.results.length; i++) {
-                    let field = fields.results[i];
-
-                    // Add the dropdown items
-                    items.push({
-                        data: field, // The data property will store any reference data
-                        text: field.Title,
-                        value: field.InternalName
-                    });
-                }
-
-                // Update the dropdown
-                _ddl.setItems(items);
+                ]
             });
         }
-    }
-
-    // Return the edit form configuration
-    return WebParts.WPListEditForm({
-        // Define the custom configuration for this webpart
-        onRenderForm: (wpInfo, list) => {
-            let cfg: Array<Components.IFormControl> = [];
-
-            // Dropdown form component to display the list fields
-            cfg.push(Components.FormControl({
-                name: "List Field(s):",
-                description: "These fields will be displayed in the table.",
-                items: [],
-                type: Components.FormControlTypes.MultiDropdown,
-                onControlRendering: (control) => {
-                    // Initialize the fields
-                    return initFields(control, list as Types.SP.List);
-                }
-            } as Components.IFormControlPropsDropdown));
-
-            // Return the configuration
-            return cfg;
-        },
-        // Reload the dropdown when a list is selected
-        onListChanged: (wpInfo, list) => {
-            // Load the fields
-            loadFields(list as Types.SP.List);
-        },
-        // Update the configuration when saving
-        onSave: (wpCfg: IBSDemoCfg) => {
-            // Clear the field names
-            wpCfg.FieldDisplayNames = [];
-            wpCfg.FieldInternalNames = [];
-
-            // Get the dropdown values
-            let items = _ddl.getValue() as Array<Components.IDropdownItem>;
-            for (let i = 0; i < items.length; i++) {
-                let item = items[i];
-
-                // The field can be referenced from the data
-                let fld: Types.SP.IField = item.data;
-
-                // Add the field name
-                wpCfg.FieldDisplayNames.push(item.text);
-                wpCfg.FieldInternalNames.push(item.value);
-            }
-
-            // Return the configuration
-            return wpCfg;
-        }
-    })
-})();
+    });
+}
 ```
 
 ### [[Next Step|Step 8]]
