@@ -7,6 +7,7 @@ The main source file will create the global variable for this project.
 ## Import the Project Components
 
 ```ts
+import { Helper } from "gd-sprest";
 import { Configuration } from "./cfg";
 import { WebPart } from "./wp";
 ```
@@ -23,21 +24,21 @@ import "./styles.scss";
 
 We will create a global variable for the configuration.
 
-```
-// Create a global variable for the configuration
-window["DemoRibbonMenu"] = { Configuration };
+```ts
+// Create the global variable
+window["BSDemo"] = {
+    Configuration,
+    WebPart
+};
 ```
 
-## Create Ribbon Button
+## Notify the SharePoint Script-on-Demand (SOD) Library
 
-Since the custom action loads this library, we'll want to create an instance of the ribbon link when it's loaded. We'll want to wait for the page to be loaded, to ensure the top ribbon element is available.
+Any script waiting for this library to be loaded will need to be notified that it can be executed.
 
-```
-// Wait for the page to be loaded
-window.addEventListener("load", () => {
-    // Create an instance of the ribbon menu
-    Menu();
-});
+```ts
+// Notify the SharePoint Script-on-Demand (SOD) Library
+Helper.SP.SOD.notifyScriptLoadedAndExecuteWaitingJobs("bsDemo");
 ```
 
 ### [[Next Step|Step 9]]
