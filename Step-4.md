@@ -57,7 +57,7 @@ export const Configuration = {
                 <property name="Content" type="string">
                     &lt;div id="wp-bsDemo"&gt;&lt;/div&gt;
                     &lt;div id="wp-bsDemoCfg" style="display: none;"&gt;&lt;/div&gt;
-                    &lt;script type="text/javascript"&gt;if(SP.SOD.executeOrDelayUntilScriptLoaded(function() { new BSDemo(); }, 'bsDemo') == false) { LoadSodByKey("bsDemo"); }&lt;/script&gt;
+                    &lt;script type="text/javascript"&gt;if(SP.SOD.executeOrDelayUntilScriptLoaded(function() { new BSDemo.WebPart(); }, 'bsDemo') == false) { LoadSodByKey("bsDemo"); }&lt;/script&gt;
                 </property>
             </properties>
         </data>
