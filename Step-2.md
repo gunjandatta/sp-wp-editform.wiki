@@ -60,7 +60,7 @@ module.exports = (env, argv) => {
         // Output information
         output: {
             path: path.resolve(__dirname, "dist"),
-            filename: "demoRibbonMenu" + (isDev ? "" : ".min") + ".js"
+            filename: "bsDemo" + (isDev ? "" : ".min") + ".js"
         },
 
         // External Libs
