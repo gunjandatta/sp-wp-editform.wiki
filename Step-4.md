@@ -30,7 +30,7 @@ export const Configuration = {
                     Title: "Bootstrap Demo",
                     Description: "Example webpart for a bootstrap webpart.",
                     Location: "ScriptLink",
-                    ScriptBlock: "SP.SOD.registerSod('bsDemo', '/sites/demo/siteassets/bsDemo.min.js');"
+                    ScriptBlock: "SP.SOD.registerSod('bsDemo', '/sites/demo/siteassets/bsDemo.js');"
                 }
             ]
         }
