@@ -15,7 +15,7 @@ The custom action's configuration has the ```bsDemo.js``` file in the ```/sites/
 Press F-12 to access the browser's console. Type the following into the console:
 
 ```
-var s = document.createElement("script"); s.src = "/sites/demo/siteassets/demoRibbonMenu.js"; document.head.appendChild(s);
+var s = document.createElement("script"); s.src = "/sites/demo/siteassets/bsDemo.js"; document.head.appendChild(s);
 ```
 
 This will load our library and make the ```BSDemo``` global variable available.
