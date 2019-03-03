@@ -64,7 +64,6 @@ If you want to use CSS/SASS to define custom styling, then you will need to incl
 npm i --save-dev style-loader css-loader
 ```
 
-
 **SASS**
 ```
 npm i --save-dev sass-loader node-sass
@@ -72,7 +71,7 @@ npm i --save-dev sass-loader node-sass
 
 ##### Dev Dependencies (All Libraries)
 ```
-npm I --save-dev @babel/core @babel/preset-env webpack webpack-cli ts-loader babel-loader style-loader css-loader sass-loader node-sass
+npm i --save-dev @babel/core @babel/preset-env webpack webpack-cli ts-loader babel-loader style-loader css-loader sass-loader node-sass
 ```
 
 [[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/install-dev-dep.png|alt=install dev dependencies]]
