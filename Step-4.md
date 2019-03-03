@@ -71,7 +71,7 @@ export const Configuration = {
 
 #### Site Custom Action
 
-The site custom action will execute the JavaScript on every page within the site collection. It will register the script to be located in the ```/sites/demo/siteassets/bsDemo.min.js``` file. This will not load the script on the page, but register it with the SharePoint Script-On-Demand (SOD) library.
+The site custom action will execute the JavaScript on every page within the site collection. It will register the script to be located in the ```/sites/demo/siteassets/bsDemo.js``` file. This will not load the script on the page, but register it with the SharePoint Script-On-Demand (SOD) library.
 
 #### WebPart
 
