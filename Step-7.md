@@ -15,7 +15,7 @@ _The editForm component will be created in the next step._
 
 ## WebPart
 
-The webpart component will create an instance of the webpart, which will target the elements defined in its configuration. The element and configuration ids comes from the **WebPart Configuration**, which was defined in [[Step 4|Step-4]]. The **onRenderItems** event will render a bootstrap table with an edit button. The edit button will display an edit form for the list.
+The webpart component will create an instance of the webpart, which will target the elements defined in its configuration. The element and configuration ids comes from the **WebPart Configuration**, which was defined in [[Step 4|Step-4]]. The **onRenderItems** event will render a bootstrap table with an edit button. The edit button will display an edit form for the selected item.
 
 ```ts
 /**
