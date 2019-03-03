@@ -66,3 +66,5 @@ BSDemo.Configuration.WebPart.uninstall();
 ```
 
 [[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/uninstallSolution.png|alt=uninstall solution]]
+
+### [[Next Step|Step 11]]
