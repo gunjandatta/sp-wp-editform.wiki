@@ -35,7 +35,7 @@ The example below will render a field dropdown form component, based on the list
 /**
  * WebPart Edit Form
  */
-export const editForm: WebParts.IWPListEditForm = (() => {
+export const editForm: WebParts.IWPListEditForm = ((): WebParts.IWPListEditForm => {
     let _ddl: Components.IDropdown = null;
 
     // Method to initialize the list fields dropdown
@@ -98,7 +98,7 @@ export const editForm: WebParts.IWPListEditForm = (() => {
     }
 
     // Return the edit form configuration
-    return WebParts.WPListEditForm({
+    return {
         // Define the custom configuration for this webpart
         onRenderForm: (wpInfo, list) => {
             let cfg: Array<Components.IFormControl> = [];
@@ -145,7 +145,7 @@ export const editForm: WebParts.IWPListEditForm = (() => {
             // Return the configuration
             return wpCfg;
         }
-    })
+    }
 })();
 ```
 
