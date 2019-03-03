@@ -48,7 +48,7 @@ Create a blank webpart page, edit it and add this webpart to it.
 
 After the page refreshes, edit the configuration and select the test list we created.
 
-[[https://github.com/gunjandatta/sp-listwebpart/blob/master/images/wp-cfg.png|alt=webpart configuration]]
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/wp-cfg.png|alt=webpart configuration]]
 
 Save the webpart, wait for the page to refresh and close the page to view the list data.
 
@@ -65,6 +65,6 @@ BSDemo.Configuration.CustomAction.uninstall();
 BSDemo.Configuration.WebPart.uninstall();
 ```
 
-[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/uninstallSolution.png|alt=uninstall solution]]
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/uninstall-solution.png|alt=uninstall solution]]
 
 ### [[Next Step|Step 11]]
