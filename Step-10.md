@@ -30,8 +30,6 @@ Register the script with the site collection, by installing the custom action co
 BSDemo.Configuration.CustomAction.install();
 ```
 
-[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/register-script.png|alt=register script]]
-
 ### Add the WebPart
 
 Make the webpart available to the site collection, by installing the webpart configuration.
@@ -40,7 +38,7 @@ Make the webpart available to the site collection, by installing the webpart con
 BSDemo.Configuration.WebPart.install();
 ```
 
-[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/install-wp.png|alt=install webpart]]
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/install-solution.png|alt=install solution]]
 
 ## Add WebPart to Page
 
