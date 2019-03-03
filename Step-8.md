@@ -34,7 +34,7 @@ window["BSDemo"] = {
 
 ## Notify the SharePoint Script-on-Demand (SOD) Library
 
-Any script waiting for this library to be loaded will need to be notified that it can be executed. For this demo, the webpart contains the script to load this library from the SP SOD library. When this script is loaded, we notify the SP SOD library to execute the webpart to render.
+Any script waiting for this library to be loaded will need to be notified that it can be executed. For this demo, the webpart contains the script to load the ```bsDemo.min.js``` script from the SP SOD library. When this script is loaded, the JavaScript line below will notify the SP SOD library to notify the webpart to run the waiting load function.
 
 ```ts
 // Notify the SharePoint Script-on-Demand (SOD) Library
