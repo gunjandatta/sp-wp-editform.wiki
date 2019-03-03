@@ -2,7 +2,10 @@
 
 # [spCfg.d.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.d.ts)
 
-The definition file is used for intellisense. The webpart configuration will inherit from the list webpart, so we can add our custom configuration.
+The definition file is used for intellisense. The webpart configuration will inherit from the list webpart, so we can add our custom configuration. For this demo we will want to save the following information:
+
+- Field (Internal Name) Array<string>
+- Field (Display Name) Array<string>
 
 ```
 import { WebParts } from "gd-sprest-bs";
@@ -101,10 +104,10 @@ export const editForm: WebParts.IWPListEditForm = ((): WebParts.IWPListEditForm 
     return {
         // Define the custom configuration for this webpart
         onRenderForm: (wpInfo, list) => {
-            let cfg: Array<Components.IFormControl> = [];
+            let cfg: Array<Components.IFormControlProps> = [];
 
             // Dropdown form component to display the list fields
-            cfg.push(Components.FormControl({
+            cfg.push({
                 name: "List Field(s):",
                 description: "These fields will be displayed in the table.",
                 items: [],
@@ -112,8 +115,12 @@ export const editForm: WebParts.IWPListEditForm = ((): WebParts.IWPListEditForm 
                 onControlRendering: (control) => {
                     // Initialize the fields
                     return initFields(control, list as Types.SP.List);
+                },
+                onControlRendered: (control) => {
+                    // Save a reference to the control
+                    _ddl = control.get() as Components.IDropdown;
                 }
-            } as Components.IFormControlPropsDropdown));
+            } as Components.IFormControlPropsDropdown);
 
             // Return the configuration
             return cfg;
