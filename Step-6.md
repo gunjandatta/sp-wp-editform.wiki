@@ -21,6 +21,8 @@ export interface IBSDemoCfg extends WebParts.IWPListCfg {
 
 # [spCfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
 
+The webpart configuration component contains the code related to the edit page.
+
 ## Import the Project Components
 
 ```ts
