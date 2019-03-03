@@ -1,6 +1,6 @@
 ### [[Previous Step|Step 5]]
 
-# [spCfg.d.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.d.ts)
+# [wpCfg.d.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.d.ts)
 
 The definition file is used for intellisense. The webpart configuration will inherit from the list webpart, so we can add our custom configuration. For this demo we will want to save the following information:
 
@@ -19,7 +19,7 @@ export interface IBSDemoCfg extends WebParts.IWPListCfg {
 }
 ```
 
-# [spCfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
+# [wpCfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-wp-editform/master/src/wpCfg.ts)
 
 The webpart configuration component contains the code related to the edit page.
 
