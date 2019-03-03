@@ -1,6 +1,6 @@
-# SharePoint 2013/Online Bootstrap WebPart
+# SharePoint 2013/Online WebPart w/ Custom Configuration
 
-This demo will give a step-by-step tutorial of creating a custom bootstrap webpart.
+This demo will give a step-by-step tutorial of creating a webpart with a custom configuration, in SharePoint 2013 or Online (Classic) pages.
 
 ## Required Tools
 
