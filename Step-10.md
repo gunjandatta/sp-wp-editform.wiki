@@ -30,6 +30,8 @@ Register the script with the site collection, by installing the custom action co
 BSDemo.Configuration.CustomAction.install();
 ```
 
+_Note - If you are using IE, the 'Promise' library will need to be included. Reference the [webpack configuration](https://gunjandatta.github.io/dev/webpack) documentation for additional details._
+
 ### Add the WebPart
 
 Make the webpart available to the site collection, by installing the webpart configuration.
