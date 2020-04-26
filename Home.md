@@ -2,6 +2,8 @@
 
 This demo will give a step-by-step tutorial of creating a webpart with a custom configuration, in SharePoint 2013 or Online (Classic) pages.
 
+[[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/wp-cfg.png|alt=webpart configuration]]
+
 [[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/view-wp.png|alt=view list table]]
 
 [[https://github.com/gunjandatta/sp-wp-editform/blob/master/images/view-wp-edit-form.png|alt=view list item edit form]]
